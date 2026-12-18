@@ -1,0 +1,20 @@
+# GitHub Pages build settings for Shyn.
+# Everything below stays in the repository but is NOT published on shynstudy.lol:
+# build scripts, database SQL, source data and drafts are tools, not pages for visitors.
+exclude:
+  - "*.py"
+  - "*.sql"
+  - backup-text
+  - email-templates
+  - supabase
+  - explanations
+  - questions-text.json
+  - questions-text.json.txt
+  - manual-fixes.json
+  - option-map-glued.json
+  - option-map-glued2.json
+  - topics-math.json
+  - translations-en.json
+  - review-mix-3.pdf
+  - review-mix-4.pdf
+  - README.md

@@ -129,6 +129,7 @@
     .m-tile.big b{font-size:19px}
     .m-new{display:block;margin:12px 0;padding:14px 16px;border-radius:14px;border:1px dashed var(--line);color:var(--ink-2);font-size:14px;text-align:center}
     .m-new a{color:var(--gold);font-weight:700}
+    .m-more{margin:14px 2px 4px;font-size:13.5px;color:var(--ink-3);text-align:center}.m-more a{color:var(--ink-2);font-weight:600;padding:6px 2px}
     .challenge{margin-top:12px}
   }
   html[data-theme=light] .m-tile.big{background:#E8ECF2;border-color:#C3CEDF}
@@ -227,7 +228,12 @@
   var sub = { 'math.html': cnt('math'), 'crit.html': cnt('ct'), 'topics.html': 'short drills', 'dashboard.html': 'scores & weak topics',
               'review.html': 'your wrong answers', 'formulas.html': 'quick quiz', 'twin.html': 'fix your twin’s mistakes', 'live.html': 'with friends', 'league.html': 'monthly table', 'premium.html': 'unlimited tests' };
   var short = { 'Mathematics': 'Mathematics', 'Critical Thinking': 'Critical Thinking', 'Dashboard': 'Progress' };
-  var order = ['math.html', 'crit.html', 'topics.html', 'dashboard.html', 'review.html', 'formulas.html', 'twin.html', 'live.html', 'league.html'];
+  /* a first-time visitor sees only what works before any test is taken; Progress and Mistakes join
+     after the first result, and the social extras sit in one small row instead of three big tiles */
+  var hasAny = T.some(function (t) { try { return (JSON.parse(localStorage.getItem('prepline:' + t.id) || '[]')).length > 0; } catch (e) { return false; } });
+  var order = hasAny ? ['math.html', 'crit.html', 'topics.html', 'dashboard.html', 'review.html', 'formulas.html']
+                     : ['math.html', 'crit.html', 'topics.html', 'formulas.html'];
+  var extras = ['twin.html', 'live.html', 'league.html'];
   var by = {}; N.items.forEach(function (it) { by[it[0]] = it; });
   var star = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
   if (window.PREPLINE_PAID) { by['premium.html'] = ['premium.html', 'Premium', 'Premium', star]; order.push('premium.html'); }
@@ -237,6 +243,8 @@
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + it[3] + '</svg>' +
       '<span><b>' + (short[it[1]] || it[1]) + '</b><em>' + (sub[h] || '') + '</em></span></a>';
   }).join('');
+  var more = extras.filter(function (h) { return by[h]; }).map(function (h) { return '<a href="' + h + '">' + by[h][1] + '</a>'; });
+  if (more.length) box.insertAdjacentHTML('afterend', '<p class="m-more">Also: ' + more.join(' · ') + '</p>');
   window.PL_NAV_ADMIN_TILE && window.PL_NAV_ADMIN_TILE();
 
   var best = null, any = false;
