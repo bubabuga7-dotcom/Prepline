@@ -20,6 +20,7 @@
       'cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s}' +
     '.pl-tap-b:hover{border-color:rgba(61,99,163,.45);background:rgba(61,99,163,.06)}' +
     '.pl-tap-b:active{background:rgba(61,99,163,.14)}' +
+    '@media (hover:none){.pl-tap-b:hover:not(.sel):not(.ok):not(.bad){border-color:transparent;background:transparent}}' +
     '.pl-tap-b i{position:absolute;top:-12px;left:-6px;display:none;min-width:20px;height:20px;padding:0 5px;border-radius:999px;' +
       'box-shadow:0 2px 6px rgba(0,0,0,.3);font:700 12px/20px Inter,system-ui,sans-serif;font-style:normal;color:#fff;text-align:center}' +
     '.pl-tap-b.sel{border:3px solid #9DB8DC;background:rgba(157,184,220,.16)}.pl-tap-b.sel i{display:block;background:#9DB8DC;color:#15181D}' +

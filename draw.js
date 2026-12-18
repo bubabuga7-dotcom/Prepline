@@ -46,7 +46,7 @@
     'html[data-theme=light] .pl-tools button.on{background:#E4E9F1;border-color:#3D63A3;color:#3D63A3}',
     'html[data-theme=light] .pl-tools .sep{background:#E1DED7}',
     'html[data-theme=light] .pl-lb .bar button{color:#2B2F36}',
-    '@media (max-width:640px){.pl-tools{left:8px;bottom:8px}html body .pl-bar{bottom:54px}body{padding-bottom:56px}.pl-tools button{height:32px;min-width:32px;padding:0 7px}.pl-tools .lbl{display:none}}',
+    '@media (max-width:640px){.pl-tools{left:50%;bottom:10px;transform:translateX(-50%)}.pl-tools .zl{display:none}.pl-tools.drawing{bottom:70px;max-width:calc(100vw - 16px)}html body .pl-bar{bottom:54px}body{padding-bottom:76px}.pl-tools{padding:3px!important}.pl-tools button{height:32px;min-width:30px;padding:0 5px}.pl-tools .lbl{display:none}}',
     '@media print{.pl-tools,.pl-lb{display:none!important}}'
   ].join('\n');
   document.head.appendChild(css);

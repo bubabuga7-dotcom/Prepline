@@ -1734,9 +1734,9 @@ window.PREPLINE_TESTS = [
 "group": "Original mock exams",
 "q": 30,
 "min": 60,
-"src": "Mock Exam #1 · + 5 Shyn questions",
+"src": "Mock Exam 1",
 "tap": 0,
-"about": "Balanced mix"
+"about": "Balanced mix · incl. 5 Shyn questions"
 },
 {
 "id": "test-2",
@@ -1745,9 +1745,9 @@ window.PREPLINE_TESTS = [
 "group": "Original mock exams",
 "q": 30,
 "min": 60,
-"src": "Mock Exam #2 · + 5 Shyn questions",
+"src": "Mock Exam 2",
 "tap": 0,
-"about": "More algebra"
+"about": "More algebra · incl. 5 Shyn questions"
 },
 {
 "id": "test-3",
@@ -1756,8 +1756,8 @@ window.PREPLINE_TESTS = [
 "group": "Original mock exams",
 "q": 30,
 "min": 60,
-"src": "Mock Exam #3 · + 11 Shyn questions",
+"src": "Mock Exam 3",
 "tap": 0,
-"about": "More graphs and algebra"
+"about": "More graphs and algebra · incl. 11 Shyn questions"
 }
 ];

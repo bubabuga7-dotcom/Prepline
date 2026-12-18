@@ -133,3 +133,10 @@ html[data-theme=light] .seg button{color:#4E545E}
 html[data-theme=dark] body .question-img,html[data-theme=dark] body .pl-scroll .pl-img,html[data-theme=dark] .q-img,
 html[data-theme=dark] .rv-img,html[data-theme=dark] .pl-zoom-in img,html[data-theme=dark] .pl-lb img,
 html[data-theme=dark] .mq-img{filter:brightness(.86) contrast(.96)}
+
+/* touch screens: no sticky hover on answer options (it looked like a selected answer) */
+@media (hover:none){
+  html[data-theme=light] body .opt:hover:not(.selected),html[data-theme=light] body .pl-scroll .pl-opt:hover:not(.sel){background:#FBFAF7;border-color:#D9D6CF}
+  html[data-theme=light] body button.nav-btn:hover:not(:disabled){border-color:#D3D0C8;color:#2B2F36}
+  html[data-theme=light] .mq-opt:hover{border-color:inherit}
+}

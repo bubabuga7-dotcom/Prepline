@@ -86,8 +86,11 @@ window.preplinePremiumCached = function () {
   );
   window.preplineSupa = supa;
 
+  /* crawlers (AhrefsBot, Googlebot, headless renderers) must not count as visitors or log errors */
+  var IS_BOT = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|python-requests|curl/i.test(navigator.userAgent || '') || navigator.webdriver === true;
   /* ---------- anonymous counting (stage8.sql): a random id per browser, once a day per kind ---------- */
   window.preplineTrack = function (kind) {
+    if (IS_BOT) return;
     try {
       var d = localStorage.getItem('prepline:device');
       if (!d) {
@@ -103,6 +106,7 @@ window.preplinePremiumCached = function () {
   /* landing page + referring site (domain only), once per device per day: shows where visitors arrive and leave */
   (function () {
     try {
+      if (IS_BOT) return;
       var d = localStorage.getItem('prepline:device'), k = 'prepline:landing';
       var today = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
       if (!d || localStorage.getItem(k) === today) return;
@@ -120,7 +124,7 @@ window.preplinePremiumCached = function () {
     function report(msg, src) {
       try {
         msg = String(msg || '').slice(0, 500);
-        if (!msg || n >= 5 || sent[msg]) return;          // 5 per page view, no repeats
+        if (IS_BOT || !msg || n >= 5 || sent[msg]) return;          // 5 per page view, no repeats
         if (/ResizeObserver loop|Script error\.?$|extension:\/\//i.test(msg + ' ' + (src || ''))) return;
         sent[msg] = 1; n++;
         supa.rpc('log_error', {

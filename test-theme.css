@@ -75,3 +75,15 @@ html body .nav-row{position:fixed;bottom:0;z-index:410;left:calc(var(--dock,0px)
 html[data-theme=light] body .nav-row{background:#F5F4F0;border-top-color:#D3D0C8}
 html body .pl-tools{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 html body #app{padding-bottom:84px}
+/* phones: the text-size / draw tools sit inside the Back–Next row, so they never cover an answer option */
+@media (max-width:640px){
+  html body .pl-tools{bottom:calc(13px + env(safe-area-inset-bottom,0px))!important}
+  html body .pl-tools.drawing{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+}
+
+/* touch screens keep :hover on the last tapped spot; without this the option under the finger
+   on the NEXT question looks selected. Hover styling only for real mouse pointers. */
+@media (hover:none){
+  html body .opt:hover:not(.selected),html body .pl-scroll .pl-opt:hover:not(.sel){background:#1D2127;border-color:rgba(255,255,255,.12)}
+  html body button.nav-btn:hover:not(:disabled){border-color:rgba(255,255,255,.16);color:var(--text-bright)}
+}

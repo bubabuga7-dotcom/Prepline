@@ -132,6 +132,7 @@
       nx.querySelector('a.btn').href = wip.id + '.html';
       nx.querySelector('a.btn').textContent = 'Continue →';
       nx.querySelector('.next-label').textContent = 'Unfinished test';
+      nx.classList.add('wip');
       return;
     }
     var next = all.filter(function (t) { return !results[t.id] && t.group !== 'Original mock exams' && !locked(t.id); })[0];

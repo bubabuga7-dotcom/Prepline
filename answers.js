@@ -44,7 +44,7 @@
     if (!q || !q.explain || !box || box.querySelector('.why')) return;
     key = key || (q.id + '');
     var d = document.createElement('details'); d.className = 'why';
-    d.innerHTML = '<summary>Разбор · ответ ' + (L[q.correct] || '') + (premium() ? '' : '<span class="free"></span>') + '</summary><div class="wb"></div>';
+    d.innerHTML = '<summary>Solution · answer ' + (L[q.correct] || '') + (premium() ? '' : '<span class="free"></span>') + '</summary><div class="wb"></div>';
     function label() { var f = d.querySelector('.free'); if (f) f.textContent = opened[key] ? '' : left() ? '· ' + left() + ' free left' : '· Premium'; }
     label();
     d.addEventListener('toggle', function () {

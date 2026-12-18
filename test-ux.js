@@ -53,9 +53,10 @@
     'html body .opt .k{display:inline-block;width:22px;font:600 12px "IBM Plex Mono",monospace;color:#858C97}',
     'html body .opt.selected .k{color:#9DB8DC}',
     '.q-flagnote{display:inline-block;margin-left:8px;color:#9DB8DC;font-size:12px;font-weight:600}',
+    'body.pl-done .pl-mode{display:none!important}',
     /* phones: the first question should be on the first screen */
     '@media (max-width:780px){html body .wrap{padding-top:14px}html body .wrap>a.back{font-size:13px}' +
-      'html body .wrap>h2{font-size:17px;line-height:1.3;margin:6px 52px 10px 0}' +
+      'html body .wrap>h2{font-size:17px;line-height:1.3;margin:18px 0 10px 0}' +
       'html body .pl-mode{margin:0 0 10px;padding:3px}html body .pl-mode button{padding:5px 12px;font-size:12px}' +
       '.qmap.closed .qmap-legend{display:none}.qmap{margin-bottom:10px}}',
     '@media (max-width:640px){.qmap-keys{display:none}.qmap-grid{grid-template-columns:repeat(10,1fr);gap:4px}.qm{height:28px;font-size:11px}}'
@@ -214,6 +215,7 @@
     }
     lastSig = sig();
     var r = orig.apply(this, arguments);
+    try { document.body.classList.toggle('pl-done', !!state.finished); } catch (e) {}
     try {
       if (state.finished) { flags = {}; saveFlags(); enhanceResults(); }
       decorate(); updateMap();
@@ -826,6 +828,8 @@
       var only = b.getAttribute('data-f') === 'no';
       items.forEach(function (it) { it.style.display = only && !it.querySelector('.mark.no') ? 'none' : ''; });
     };
+    // open on the mistakes: that is what a student reviews first (all-wrong or all-right: nothing to filter)
+    if (wrong.length && wrong.length < items.length) bar.children[1].click();
   }
 
   /* ---------- how sure: Sure / Not sure / Guessed; unsure right answers go to the mistakes deck (stage15.sql) ---------- */
@@ -928,7 +932,7 @@
 /* official explanations under each answer on the results screen (answers.js) */
 (function () {
   if (typeof questions === 'undefined' || document.querySelector('script[src^="answers.js"]')) return;
-  var s = document.createElement('script'); s.src = 'answers.js?v=ac05f505'; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = 'answers.js?v=171385f6'; document.body.appendChild(s);
 })();
 
 /* explanations written by students on the results screen (explain.js) */
@@ -946,13 +950,13 @@
 /* drawing, zoom and full-screen figures (draw.js) */
 (function () {
   if (typeof questions === 'undefined' || document.querySelector('script[src^="draw.js"]')) return;
-  var s = document.createElement('script'); s.src = 'draw.js?v=11e81a51'; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = 'draw.js?v=779c4d12'; document.body.appendChild(s);
 })();
 
 /* answer image questions by tapping the option on the picture (tapmap.js + option-map.json) */
 (function () {
   if (typeof questions === 'undefined' || document.querySelector('script[src^="tapmap.js"]')) return;
-  var s = document.createElement('script'); s.src = 'tapmap.js?v=e005ddec'; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = 'tapmap.js?v=af2377a4'; document.body.appendChild(s);
 })();
 
 /* where this test's questions come from, under the title (catalog from tests.js) */
@@ -979,5 +983,5 @@
     else h.parentNode.insertBefore(d, h.nextSibling);
   }
   if (window.PREPLINE_TESTS) return show();
-  var s = document.createElement('script'); s.src = 'tests.js?v=dcce2680'; s.onload = show; document.body.appendChild(s);
+  var s = document.createElement('script'); s.src = 'tests.js?v=44b405bc'; s.onload = show; document.body.appendChild(s);
 })();
