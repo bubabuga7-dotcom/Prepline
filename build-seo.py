@@ -45,17 +45,23 @@ for t in tests:
     s2 = put(s, title, desc)
     if s2 != s: open(f, 'w', encoding='utf-8').write(s2); done += 1
 
+NM = sum(t['kind'] == 'math' for t in tests); NC = sum(t['kind'] == 'ct' for t in tests)
 EXTRA = {
   'diagnostic-math.html': ('NUET Maths diagnostic test — 10 questions, free — Shyn',
      'A free 10-question NUET Mathematics diagnostic: find your weak topics in 10 minutes, with answers. Бесплатная диагностика NUET по математике.'),
   'diagnostic-crit.html': ('NUET Critical Thinking diagnostic — 10 questions, free — Shyn',
      'A free 10-question NUET Critical Thinking diagnostic: assumptions, conclusions, flaws, weaken and strengthen, with answers. Бесплатная диагностика NUET Critical Thinking.'),
-  'math.html': ('NUET Maths mock tests — 84 free timed tests — Shyn',
-     'Free NUET Mathematics mock tests: 84 timed 30-question tests with answer review. Бесплатные пробные тесты NUET по математике.'),
-  'crit.html': ('NUET Critical Thinking mock tests — 76 free timed tests — Shyn',
+  'math.html': (f'NUET Maths mock tests — {NM} free timed tests — Shyn',
+     f'Free NUET Mathematics mock tests: {NM} timed 30-question tests with answer review. Бесплатные пробные тесты NUET по математике.'),
+  'crit.html': (f'NUET Critical Thinking mock tests — {NC} free timed tests — Shyn',
      'Free NUET Critical Thinking and Problem Solving mocks from TSA, BMAT and IMAT past papers, with answer review. Бесплатные пробные тесты NUET Critical Thinking.'),
 }
 for f, (title, desc) in EXTRA.items():
     s = open(f, encoding='utf-8').read(); s2 = put(s, title, desc)
     if s2 != s: open(f, 'w', encoding='utf-8').write(s2); done += 1
 print('updated', done, 'pages')
+
+# home page meta: total number of tests
+s = open('index.html', encoding='utf-8').read()
+s2 = re.sub(r'\b\d{3} timed (?=Mathematics|tests)', f'{NM + NC} timed ', s)
+if s2 != s: open('index.html', 'w', encoding='utf-8').write(s2); print('index count ->', NM + NC)

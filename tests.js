@@ -1618,20 +1618,9 @@ window.PREPLINE_TESTS = [
 "about": "Balanced mix"
 },
 {
-"id": "crit-67",
-"kind": "ct",
-"n": 67,
-"group": "Past papers",
-"q": 30,
-"min": 60,
-"src": "IMAT 2020 + IMAT 2021 + IMAT 2022 · 11 CT / 10 PS · official key · original IMAT order, most answers are A · + 9 Shyn questions",
-"tap": 95,
-"about": "Balanced mix"
-},
-{
 "id": "crit-68",
 "kind": "ct",
-"n": 68,
+"n": 67,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1642,7 +1631,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-69",
 "kind": "ct",
-"n": 69,
+"n": 68,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1653,7 +1642,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-70",
 "kind": "ct",
-"n": 70,
+"n": 69,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1664,7 +1653,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-71",
 "kind": "ct",
-"n": 71,
+"n": 70,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1675,7 +1664,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-72",
 "kind": "ct",
-"n": 72,
+"n": 71,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1686,7 +1675,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-73",
 "kind": "ct",
-"n": 73,
+"n": 72,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1697,7 +1686,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-74",
 "kind": "ct",
-"n": 74,
+"n": 73,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1708,7 +1697,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-75",
 "kind": "ct",
-"n": 75,
+"n": 74,
 "group": "Shyn originals",
 "q": 30,
 "min": 60,
@@ -1719,7 +1708,7 @@ window.PREPLINE_TESTS = [
 {
 "id": "crit-76",
 "kind": "ct",
-"n": 76,
+"n": 75,
 "group": "Topic mocks",
 "q": 30,
 "min": 60,
