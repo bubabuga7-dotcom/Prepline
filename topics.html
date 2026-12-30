@@ -76,7 +76,19 @@
   .note{margin-top:10px;font-size:13px;color:var(--warn)}
   .streak-note{display:inline-block;margin:4px 0 8px;padding:5px 12px;border-radius:99px;font-size:13.5px;color:var(--ink-2);
                background:rgba(157,184,220,.12);border:1px solid rgba(157,184,220,.4)} .streak-note b{color:var(--gold)}
+  .tset[hidden]{display:none!important}
+  .tset{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-2);margin:0 0 12px}
+  .step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px}
+  .step button{background:none;border:0;color:var(--ink);font:600 18px Inter,sans-serif;width:40px;height:36px;cursor:pointer;border-radius:99px}
+  .step button:disabled{opacity:.35;cursor:default}
+  .step output{font:600 14px 'IBM Plex Mono',monospace;color:var(--ink);min-width:44px;text-align:center}
+  .tmr-row{position:sticky;top:10px;z-index:5;display:flex;justify-content:center;margin:0 0 14px;pointer-events:none}
+  .tmr{pointer-events:auto;font:600 17px 'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--panel);
+       border:1px solid var(--line);border-radius:99px;padding:7px 18px;cursor:pointer}
+  .tmr.off{font:500 13px Inter,sans-serif;color:var(--ink-3)}
+  .tmr.late{background:#C93434;border-color:#C93434;color:#fff}
   @media (max-width:640px){
+    .tmr-row{top:74px}
     .head h1{font-size:26px}
     .t{grid-template-columns:1fr auto;gap:10px}
     .t .acc{grid-column:1/-1;order:3}
@@ -105,6 +117,7 @@
         <button data-s="spec" class="on">Syllabus order</button><button data-s="weak" id="sort-weak">Weakest first</button>
       </div>
     </div>
+    <div class="tset" id="tset-list"></div>
     <p class="muted" id="hint"></p>
     <div id="list"></div>
   </section>
@@ -233,13 +246,54 @@
     document.head.appendChild(a);
   }
 
+  /* ---------- time per question: the student sets it, after zero the timer turns red and counts how late they are ---------- */
+  var TKEY = 'prepline:topic-secs', TMIN = 10, TMAX = 600, secs = 120, clock = null;   // secs 0 = timer off
+  try { var tv = localStorage.getItem(TKEY); if (tv !== null && (+tv === 0 || (+tv >= TMIN && +tv <= TMAX))) secs = +tv; } catch (e) {}
+  function mmss(x) { return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+  function setSecs(v) {
+    secs = v ? Math.max(TMIN, Math.min(TMAX, v)) : 0;
+    try { localStorage.setItem(TKEY, secs); } catch (e) {}
+    [].forEach.call(document.querySelectorAll('.tset'), fillSet); paintClock();
+  }
+  function fillSet(el) {
+    if (!el.firstChild) {
+      el.innerHTML = '<span>Time per question</span><div class="seg">' + [0, 60, 90, 120].map(function (v) {
+        return '<button type="button" data-v="' + v + '">' + (v ? mmss(v) : 'Off') + '</button>'; }).join('') + '</div>' +
+        '<div class="step"><button type="button" data-d="-10" aria-label="10 seconds less">−</button><output></output>' +
+        '<button type="button" data-d="10" aria-label="10 seconds more">+</button></div>';
+      el.onclick = function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.v) setSecs(+b.dataset.v); else setSecs((secs || 120) + (secs ? +b.dataset.d : 0));
+      };
+    }
+    [].forEach.call(el.querySelectorAll('[data-v]'), function (b) { var on = +b.dataset.v === secs; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    el.querySelector('output').textContent = secs ? mmss(secs) : '–';
+    el.querySelector('[data-d="-10"]').disabled = secs === TMIN; el.querySelector('[data-d="10"]').disabled = secs === TMAX;
+  }
+  function spent() { return clock && clock.from ? Math.floor(((clock.to || Date.now()) - clock.from) / 1000) : 0; }
+  function paintClock() {
+    var el = $('tmr'); if (!el) return stopClock();
+    var left = secs - spent(), late = secs > 0 && left < 0;
+    el.className = 'tmr' + (secs ? late ? ' late' : '' : ' off');
+    el.textContent = !secs ? 'Timer off' : late ? '+' + mmss(-left) : mmss(left);
+    el.title = late ? 'Over your time. Click to change the time' : 'Click to change the time per question';
+  }
+  function stopClock() { if (clock) { clearInterval(clock.t); if (!clock.to) clock.to = Date.now(); } }
+  function startClock() {
+    stopClock();
+    var c = clock = { from: 0, to: 0, t: 0 }, img = $('card').querySelector('.q-img');
+    var go = function () { if (c.from || c.to) return; c.from = Date.now(); c.t = setInterval(paintClock, 250); };
+    paintClock();
+    if (img && !img.complete) { img.addEventListener('load', go); img.addEventListener('error', go); setTimeout(go, 5000); } else go();   // a slow picture does not eat the time
+  }
+
   /* ---------- a practice session ---------- */
   function start(code, all) {
     var pool = INDEX[code];
     var items = shuffle(pool.map(function (x) { return { mock: x[0], id: x[1] }; }));
     if (!all) items = items.slice(0, SIZE);
     if (window.preplineWhyReset) window.preplineWhyReset();
-    run = { topic: code, items: items, pos: 0, right: 0, wrong: [], all: !!all };
+    run = { topic: code, items: items, pos: 0, right: 0, wrong: [], times: [], all: !!all };
     try { history.replaceState(null, '', '?t=' + encodeURIComponent(code)); } catch (e) {}
     show('v-run');
     next();
@@ -269,7 +323,7 @@
       if ((k === 'ct') === isCT(c)) INDEX[c].forEach(function (x) { pool.push({ mock: x[0], id: x[1] }); });
     });
     if (window.preplineWhyReset) window.preplineWhyReset();
-    run = { topic: 'Q:' + k, quick: k, items: shuffle(pool).slice(0, SIZE + 5), pos: 0, right: 0, wrong: [], all: false };
+    run = { topic: 'Q:' + k, quick: k, items: shuffle(pool).slice(0, SIZE + 5), pos: 0, right: 0, wrong: [], times: [], all: false };
     run.want = SIZE;                                       // a few spares in case a question was removed from the site
     next();
   }
@@ -309,6 +363,8 @@
       '<div class="card-top"><span><b>' + esc(NAMES[run.topic] || run.topic) + '</b> · ' + (run.pos + 1) + ' of ' + n + '</span>' +
       '<span>' + esc(testName(it.mock)) + ', Q' + it.id + '</span></div>' +
       '<div class="prog"><i style="width:' + (run.pos / n * 100) + '%"></i></div>' +
+      '<div class="tmr-row"><button type="button" class="tmr" id="tmr" aria-expanded="false" aria-controls="tset-run"></button></div>' +
+      '<div class="tset" id="tset-run" hidden></div>' +
       '<div data-ex-mock="' + esc(it.mock) + '" data-ex-q="' + it.id + '">' +
       (img ? '<img class="q-img" src="' + esc(img) + '" alt="Question">' : '') +
       (q.text ? '<div class="q-text">' + q.text + '</div>' : '') +
@@ -318,9 +374,14 @@
       '<div class="actions"><button class="btn" id="next" style="display:none">' + (run.pos + 1 < n ? 'Next question →' : 'See result →') + '</button>' +
       '<button class="btn ghost" id="quit">End session</button></div>';
     renderMath($('card'));
+    fillSet($('tset-run'));
+    $('tmr').onclick = function () { var p = $('tset-run'); p.hidden = !p.hidden; this.setAttribute('aria-expanded', !p.hidden); };
+    startClock();
     $('opts').onclick = function (e) {
       var b = e.target.closest('.opt'); if (!b || b.disabled) return;
       var k = +b.dataset.k, ok = k === q.correct;
+      stopClock(); paintClock();
+      if (secs) run.times.push({ s: spent(), late: Math.max(0, spent() - secs) });
       [].forEach.call(this.children, function (x) { x.disabled = true; if (+x.dataset.k === q.correct) x.classList.add('c'); });
       if (!ok) b.classList.add('u');
       var res = $('res');
@@ -346,7 +407,15 @@
     if (q.topic) supa.from('question_topics').upsert({ mock_id: it.mock, q_id: it.id, topic: q.topic }, { onConflict: 'mock_id,q_id', ignoreDuplicates: true }).then(function () {});
   }
 
+  function timeLine() {
+    var t = run.times; if (!t.length) return '';
+    var sum = 0, over = 0, cnt = 0; t.forEach(function (x) { sum += x.s; over += x.late; if (x.late) cnt++; });
+    return '<p class="muted">Average time ' + mmss(Math.round(sum / t.length)) + ' a question. ' +
+      (cnt ? 'Late on ' + cnt + ' of ' + t.length + ', by ' + mmss(over) + ' in total.' : 'Always in time.') + '</p>';
+  }
+
   function finish() {
+    stopClock();
     var n = run.items.length, code = run.topic;
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
     if (!n) { show('v-list'); drawList(); return; }
@@ -354,6 +423,7 @@
     var h = '<span class="kicker">' + esc(NAMES[code] || code) + '</span>' +
       '<div class="big">' + run.right + ' / ' + n + '</div>' +
       '<p class="muted">' + p + '% correct' + (user ? '. Saved to your topic statistics.' : '.') + '</p>' +
+      timeLine() +
       (user ? '' : '<p class="note">You are not signed in, so this session was not saved.</p>');
     if (run.wrong.length) {
       h += '<div class="miss"><span class="muted">Missed — open the question in its test:</span>' + run.wrong.map(function (it) {
@@ -392,7 +462,7 @@
   };
   $('list').onclick = function (e) { var b = e.target.closest('[data-go]'); if (b) start(b.dataset.go); };
   document.addEventListener('keydown', function (e) {
-    if (!$('v-run').classList.contains('on') || e.target.closest('input,textarea')) return;
+    if (!$('v-run').classList.contains('on') || e.target.closest('input,textarea') || (e.key === 'Enter' && e.target.closest('.tset,#tmr'))) return;
     var k = e.key.length === 1 ? L.indexOf(e.key.toUpperCase()) : -1; if (k < 0) k = '12345678'.indexOf(e.key);
     var o = document.querySelectorAll('#opts .opt')[k];
     if (o && !o.disabled) o.click();
@@ -409,6 +479,7 @@
     }
   }
 
+  fillSet($('tset-list'));
   (async function boot() {
     var t = new URLSearchParams(location.search).get('t');
     if (t && INDEX[t]) kind = isCT(t) ? 'ct' : 'math';
