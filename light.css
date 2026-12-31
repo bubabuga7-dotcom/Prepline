@@ -140,3 +140,20 @@ html[data-theme=dark] .mq-img{filter:brightness(.86) contrast(.96)}
   html[data-theme=light] body button.nav-btn:hover:not(:disabled){border-color:#D3D0C8;color:#2B2F36}
   html[data-theme=light] .mq-opt:hover{border-color:inherit}
 }
+
+/* ---------- tables inside questions, both themes (this file is loaded on every page that shows questions) ---------- */
+.q-table{--qt-line:rgba(160,180,210,.38);--qt-head:rgba(142,173,210,.16);--qt-group:rgba(157,184,220,.85);
+  display:block;width:fit-content;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:14px 0;font-size:15px;line-height:1.35;
+  font-variant-numeric:tabular-nums;-webkit-overflow-scrolling:touch}
+.q-table th,.q-table td{border:1px solid var(--qt-line);padding:8px 7px;text-align:center;vertical-align:middle}
+.q-table th{background:var(--qt-head);font-weight:600;font-size:13.5px}
+.q-table td:first-child,.q-table th:first-child:not([colspan]):not(.g),.q-table .tl{text-align:left}
+.q-table tbody tr:nth-child(even) td{background:rgba(142,173,210,.05)}
+.q-table .g{border-left:2px solid var(--qt-group)}
+.q-table.q-grid td{width:46px;height:46px;padding:4px;text-align:center;font-weight:600;background:none}
+.q-table.q-grid td.no{border:0}
+html[data-theme=light] .q-table{--qt-line:#C9C5BB;--qt-head:#E4E9F1;--qt-group:#3D63A3}
+@media (max-width:640px){
+  .q-table{font-size:13.5px} .q-table th{font-size:12.5px}
+  .q-table th,.q-table td{padding:6px 7px}
+}
